@@ -3,6 +3,10 @@
 A Berserk-themed rice for [Omarchy](https://omarchy.org) (Arch + Hyprland), managed with [chezmoi](https://www.chezmoi.io).
 Red, orange and grey, with a JRPG flavour.
 
+![Terminal demo: greeting, live syntax colors, transient prompt, portraits that change every prompt, and the failed-command mark](assets/screenshots/terminal-demo.gif)
+
+<sub>[Watch in full quality (MP4)](assets/screenshots/terminal-demo.mp4)</sub>
+
 ![Terminal: fastfetch greeting, transient prompt with the Brand of Sacrifice, and an animated Griffith portrait](assets/screenshots/terminal.png)
 
 | JRPG Omarchy menu | Submenu with typed header |
