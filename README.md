@@ -3,6 +3,14 @@
 A Berserk-themed rice for [Omarchy](https://omarchy.org) (Arch + Hyprland), managed with [chezmoi](https://www.chezmoi.io).
 Red, orange and grey, with a JRPG flavour.
 
+![Terminal: fastfetch greeting, transient prompt with the Brand of Sacrifice, and an animated Griffith portrait](assets/screenshots/terminal.png)
+
+| JRPG Omarchy menu | Submenu with typed header |
+| --- | --- |
+| ![The Omarchy menu as a JRPG command menu with a portrait, nameplate and HP bars](assets/screenshots/menu.png) | ![The Setup submenu in the pixel font](assets/screenshots/menu-setup.png) |
+
+![VS Code with the Berserk Ember theme](assets/screenshots/vscode.png)
+
 - **kitty**: glassy terminal, cursor trail, roomy line height
 - **Prompt**: Starship "minimal floating" prompt with the Brand of Sacrifice in it, ble.sh transient prompt and live syntax colors
 - **Portraits**: an animated Guts or Griffith portrait beside the active prompt (kitty graphics protocol)
