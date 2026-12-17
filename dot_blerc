@@ -1,0 +1,27 @@
+# ble.sh settings (loaded by ~/.bashrc in kitty). Docs: ~/.local/share/blesh/doc
+
+# Transient prompt: once you press Enter, the 3-line prompt collapses to a
+# single red ❯, so the scrollback reads like a clean log of commands.
+bleopt prompt_ps1_final='\[\e[1;31m\]❯\[\e[0m\] '
+
+# Quieter behavior
+bleopt edit_abell=
+bleopt edit_vbell=
+bleopt exec_errexit_mark=
+bleopt exec_elapsed_mark=
+bleopt complete_auto_delay=150
+
+# Colors use terminal palette slots (0-15), so they follow the Omarchy theme:
+# 1 red, 4 dark orange, 6 orange, 8 grey, 10 gold, 14 amber, 15 light amber
+ble-face auto_complete=fg=8                  # grey history suggestion after the cursor
+ble-face command_builtin=fg=6
+ble-face command_file=fg=6
+ble-face command_alias=fg=14
+ble-face command_function=fg=14
+ble-face command_keyword=fg=1,bold
+ble-face syntax_quoted=fg=10
+ble-face syntax_quotation=fg=10,bold
+ble-face syntax_comment=fg=8,italic
+ble-face syntax_error=fg=1,underline
+ble-face filename_directory=fg=4,underline
+

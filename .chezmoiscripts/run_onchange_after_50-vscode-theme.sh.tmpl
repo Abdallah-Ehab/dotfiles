@@ -1,0 +1,11 @@
+#!/bin/bash
+# Installs the Berserk Ember VS Code theme when the package changes.
+# vsix hash: {{ include "assets/vscode/berserk-ember.vsix" | sha256sum }}
+for code in code-oss code; do
+  if command -v "$code" &>/dev/null; then
+    "$code" --install-extension "{{ .chezmoi.sourceDir }}/assets/vscode/berserk-ember.vsix" --force >/dev/null 2>&1 \
+      && echo "rice: Berserk Ember installed in $code (pick it with Ctrl+K Ctrl+T)"
+    break
+  fi
+done
+exit 0

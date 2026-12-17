@@ -1,0 +1,4 @@
+# Repo-only files: never copied into the home folder.
+README.md
+LICENSE
+assets/

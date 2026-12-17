@@ -1,0 +1,15 @@
+{
+  "name": "berserk-ember",
+  "displayName": "Berserk Ember",
+  "description": "VS Code's Red theme, softened: warm dark greys, muted crimson, bone-white text.",
+  "version": "1.0.0",
+  "publisher": "abdallahehab",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "id": "Berserk Ember", "label": "Berserk Ember", "uiTheme": "vs-dark", "path": "./themes/berserk-ember-color-theme.json" }
+    ]
+  }
+}

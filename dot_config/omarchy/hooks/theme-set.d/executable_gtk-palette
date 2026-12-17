@@ -1,0 +1,139 @@
+#!/bin/bash
+# Omarchy theme-set hook: tint GTK apps (Nautilus and other libadwaita apps)
+# with the current theme's colors.toml. Writes a marked block into
+# ~/.config/gtk-4.0/gtk.css and ~/.config/gtk-3.0/gtk.css, leaving anything
+# else in those files (such as Omarchy's glass import) alone.
+# GTK apps read gtk.css at launch: reopen them to see a new theme.
+
+python3 -I - "$HOME/.local/state/omarchy/current/theme/colors.toml" <<'PY'
+import os, re, sys, tomllib
+
+colors_file = sys.argv[1]
+try:
+    with open(colors_file, "rb") as f:
+        c = tomllib.load(f)
+except OSError:
+    sys.exit(0)
+
+def hexrgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+def mix(a, b, t):
+    """Blend color a toward b by t (0..1)."""
+    ra, rb = hexrgb(a), hexrgb(b)
+    return "#%02x%02x%02x" % tuple(round(x + (y - x) * t) for x, y in zip(ra, rb))
+
+g = lambda k, d: c.get(k, d)
+bg = g("background", "#111116")
+fg = g("foreground", "#f6f7e8")
+accent = g("accent", g("blue", "#5b76de"))
+red, green, yellow = g("red", "#e5544c"), g("green", "#7fd394"), g("yellow", "#e8c468")
+
+css = f"""
+@define-color accent_bg_color {accent};
+@define-color accent_fg_color {bg};
+@define-color accent_color {mix(accent, fg, 0.25)};
+
+@define-color window_bg_color {bg};
+@define-color window_fg_color {fg};
+@define-color view_bg_color {mix(bg, "#000000", 0.25)};
+@define-color view_fg_color {fg};
+
+@define-color headerbar_bg_color {mix(bg, fg, 0.04)};
+@define-color headerbar_fg_color {fg};
+@define-color headerbar_backdrop_color {bg};
+@define-color headerbar_border_color {mix(bg, fg, 0.10)};
+
+@define-color sidebar_bg_color {mix(bg, fg, 0.03)};
+@define-color sidebar_fg_color {fg};
+@define-color sidebar_backdrop_color {bg};
+@define-color sidebar_border_color {mix(bg, fg, 0.08)};
+@define-color secondary_sidebar_bg_color {mix(bg, fg, 0.02)};
+
+@define-color card_bg_color {mix(bg, fg, 0.05)};
+@define-color card_fg_color {fg};
+@define-color popover_bg_color {mix(bg, fg, 0.06)};
+@define-color popover_fg_color {fg};
+@define-color dialog_bg_color {mix(bg, fg, 0.05)};
+@define-color dialog_fg_color {fg};
+
+@define-color destructive_bg_color {red};
+@define-color destructive_color {red};
+@define-color error_bg_color {red};
+@define-color error_color {red};
+@define-color success_bg_color {green};
+@define-color success_color {green};
+@define-color warning_bg_color {yellow};
+@define-color warning_color {yellow};
+
+/* GTK3 apps */
+@define-color theme_bg_color {bg};
+@define-color theme_fg_color {fg};
+@define-color theme_base_color {mix(bg, "#000000", 0.25)};
+@define-color theme_text_color {fg};
+@define-color theme_selected_bg_color {accent};
+@define-color theme_selected_fg_color {bg};
+"""
+
+START, END = "/* >>> omarchy-gtk-palette >>> */", "/* <<< omarchy-gtk-palette <<< */"
+block = f"{START}\n/* Generated from {colors_file} by ~/.config/omarchy/hooks/theme-set.d/gtk-palette */{css}{END}\n"
+
+for d in ("gtk-4.0", "gtk-3.0"):
+    path = os.path.expanduser(f"~/.config/{d}/gtk.css")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    old = open(path).read() if os.path.exists(path) else ""
+    old = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", old, flags=re.S)
+    # Palette after existing content: CSS wants any @import (Omarchy's glass) at the top
+    with open(path, "w") as f:
+        f.write(old.rstrip("\n") + ("\n\n" if old.strip() else "") + block)
+PY
+
+# Folder icons: a small icon theme ("Omarchy-Themed") that inherits Adwaita but
+# recolors its blue folders to the theme's accent, then makes it the icon theme.
+# Omarchy resets the icon theme to Adwaita on every switch; hooks run after that.
+python3 -I - "$HOME/.local/state/omarchy/current/theme/colors.toml" <<'PY'
+import colorsys, glob, os, re, sys, tomllib
+
+with open(sys.argv[1], "rb") as f:
+    c = tomllib.load(f)
+target = c.get("accent", c.get("blue", "#5b76de"))
+
+def rgb(h): return [int(h.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+th, tl, ts = colorsys.rgb_to_hls(*rgb(target))
+REF_L = colorsys.rgb_to_hls(*rgb("#62a0ea"))[1]   # Adwaita's main folder blue
+
+def recolor(m):
+    h, l, s = colorsys.rgb_to_hls(*rgb(m.group(0)))
+    if not (0.5 < h < 0.7 and s > 0.15):           # only touch the blues
+        return m.group(0)
+    nl = min(0.92, l * tl / REF_L)                  # keep the shading, anchored on the accent
+    r, g, b = colorsys.hls_to_rgb(th, nl, max(ts * 0.9, 0.35))
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+out = os.path.expanduser("~/.local/share/icons/Omarchy-Themed")
+places = os.path.join(out, "scalable", "places")
+os.makedirs(places, exist_ok=True)
+for svg in glob.glob("/usr/share/icons/Adwaita/scalable/places/folder*.svg") + \
+           glob.glob("/usr/share/icons/Adwaita/scalable/places/user-home.svg") + \
+           glob.glob("/usr/share/icons/Adwaita/scalable/places/user-desktop.svg"):
+    src = open(svg).read()
+    open(os.path.join(places, os.path.basename(svg)), "w").write(
+        re.sub(r"#[0-9a-fA-F]{6}\b", recolor, src))
+
+open(os.path.join(out, "index.theme"), "w").write(f"""[Icon Theme]
+Name=Omarchy-Themed
+Comment=Adwaita with folders in the Omarchy theme accent ({target})
+Inherits=Adwaita,hicolor
+Directories=scalable/places
+
+[scalable/places]
+Context=Places
+Size=128
+MinSize=8
+MaxSize=512
+Type=Scalable
+""")
+PY
+gtk-update-icon-cache -q -f -t "$HOME/.local/share/icons/Omarchy-Themed" 2>/dev/null
+gsettings set org.gnome.desktop.interface icon-theme Omarchy-Themed 2>/dev/null

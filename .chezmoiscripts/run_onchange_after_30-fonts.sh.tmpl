@@ -1,0 +1,4 @@
+#!/bin/bash
+# Refresh the font cache when the bundled fonts change.
+# pixel font hash: {{ include "dot_local/share/fonts/pixel/PressStart2P-Regular.ttf" | sha256sum }}
+fc-cache -f ~/.local/share/fonts >/dev/null

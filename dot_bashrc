@@ -1,0 +1,58 @@
+# If not running interactively, don't do anything (leave this at the top of this file)
+[[ $- != *i* ]] && return
+
+
+# Rice: system info greeting in new kitty windows (skipped inside Claude Code, nvim and nested shells).
+# Printed before ble.sh loads.
+if [[ $TERM == xterm-kitty && -z $CLAUDECODE && -z $NVIM && -z $RICE_GREETED ]]; then
+  export RICE_GREETED=1
+  ~/.config/fastfetch/random-logo.sh 2>/dev/null
+fi
+
+# Rice: ble.sh (transient prompt, live syntax colors, history suggestions). Settings: ~/.blerc
+# It is attached at the very end of this file.
+[[ $TERM == xterm-kitty && -z $CLAUDECODE && -z $NO_BLE && -f ~/.local/share/blesh/ble.sh ]] && source -- ~/.local/share/blesh/ble.sh --attach=none
+
+# All the default Omarchy aliases and functions
+# (don't mess with these directly, just overwrite them here!)
+# /etc/omarchy.conf is written by omarchy-dev-link. When absent, force the
+# package default instead of preserving a stale inherited dev-link value before
+# we decide which rc file to source.
+if [[ -f /etc/omarchy.conf ]]; then
+  source /etc/omarchy.conf
+  export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+else
+  export OMARCHY_PATH=/usr/share/omarchy
+fi
+source "$OMARCHY_PATH/default/bash/rc"
+
+# Add your own exports, aliases, and functions here.
+#
+# Make an alias for invoking commands you use constantly
+# alias p='python'
+#
+# mkkcd is my favourite custom command:
+
+mkcd() {
+    if [ -z "$1" ]; then
+        echo "Usage: mkcd <directory_path>"
+        return 1
+    fi
+    mkdir -p -- "$1" && cd -- "$1"
+}
+
+eval "$(fzf --bash)"
+
+
+# Personal, machine-specific settings and secrets live in ~/.bashrc.local,
+# which is not part of the dotfiles repo.
+[[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
+
+
+# Rice: random retro RPG sprite beside the prompt after each command (rpg off / rpg on)
+[[ -f ~/.config/kitty/rpg-sprites.sh ]] && source ~/.config/kitty/rpg-sprites.sh
+[[ -f ~/.config/kitty/prompt-logo.sh ]] && source ~/.config/kitty/prompt-logo.sh
+
+
+# Rice: ble.sh attaches last, after everything else is set up
+[[ ! ${BLE_VERSION-} ]] || ble-attach
