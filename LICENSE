@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Not covered by this license:
-
-- Berserk artwork, characters and logos (portraits, fastfetch logos, the Brand
-  of Sacrifice image, wallpaper) belong to Kentaro Miura and Hakusensha, or to
-  their respective artists. They are included as fan material for personal use.
-- Press Start 2P (dot_local/share/fonts/pixel/) is licensed under the SIL Open
-  Font License 1.1; see OFL.txt beside it.
-- The JRPG menu plugin is a modified copy of Omarchy's menu plugin and keeps
-  Omarchy's license. Berserk Ember is derived from VS Code's Red theme (MIT,
-  Microsoft).

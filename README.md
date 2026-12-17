@@ -174,7 +174,7 @@ The names are terminal color slots: in this theme "cyan" is orange and "green" i
 
 ## Credits
 
-- Berserk and its characters are by Kentaro Miura (Hakusensha). The portraits, logos and wallpaper are fan material used for personal theming and are **not** covered by this repo's license.
+- Berserk and its characters are by Kentaro Miura (Hakusensha). The portraits, logos and wallpaper are fan material used for personal theming and are **not** covered by this repo's license (see [NOTICE](NOTICE)).
 - [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, SIL Open Font License (see `OFL.txt`).
 - [ble.sh](https://github.com/akinomyoga/ble.sh) by Koichi Murase, downloaded at install time.
 - The JRPG menu is a modified copy of [Omarchy](https://omarchy.org)'s menu plugin. Berserk Ember is derived from VS Code's built-in Red theme (MIT).
